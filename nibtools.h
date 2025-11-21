@@ -66,7 +66,7 @@
   (byte & 0x01 ? 1 : 0)
 
 
-#ifndef DJGPP
+#if !defined(__DJGPP__) && !defined(__APPLE__) && !defined(__MACH__)
 #include <opencbm.h>
 #endif
 
@@ -74,7 +74,7 @@
 extern char bitrate_range[4];
 extern char bitrate_value[4];
 extern char density_branch[4];
-extern char *cbm_adapter;
+extern char *cbm_1adapter;
 extern BYTE density_map;
 extern BYTE skew_map[];
 extern BYTE fillbyte;
@@ -195,4 +195,7 @@ int verify_floppy(CBM_FILE fd);
 #ifdef DJGPP
 #include <unistd.h>
 int find_par_port(CBM_FILE fd);
+#endif
+#if defined(__APPLE__) && defined(__MACH__)
+#include "mac-stubs.h"
 #endif
