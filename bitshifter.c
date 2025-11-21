@@ -7,13 +7,15 @@
 	NOTE: ALPHA VERSION.
 */
 
-int  isTrackBitshifted(BYTE *track_start, int track_length);
-int  align_bitshifted_kf_track(BYTE *track_start, int track_length, BYTE **aligned_track_start, int *aligned_track_length);
-int  align_bitshifted_track(BYTE *track_start, int track_length, BYTE **aligned_track_start, int *aligned_track_length);
-BYTE ShiftCopyXBitsFromPBtoQC(BYTE **p1, BYTE *p1bit, BYTE **p2, BYTE *p2bit, int NumDataBits, BYTE mode);
-BYTE find_end_of_bitshifted_sync(BYTE **pt, BYTE *gcr_end);
-BYTE find_bitshifted_sync(BYTE **pt, BYTE *gcr_end);
-int  isImageAligned(BYTE *track_buffer);
+#include "platform.h"
+
+static int  isTrackBitshifted(BYTE *track_start, int track_length);
+static int  align_bitshifted_kf_track(BYTE *track_start, int track_length, BYTE **aligned_track_start, int *aligned_track_length);
+static int  align_bitshifted_track(BYTE *track_start, int track_length, BYTE **aligned_track_start, int *aligned_track_length);
+static BYTE ShiftCopyXBitsFromPBtoQC(BYTE **p1, BYTE *p1bit, BYTE **p2, BYTE *p2bit, int NumDataBits, BYTE mode);
+static BYTE find_end_of_bitshifted_sync(BYTE **pt, BYTE *gcr_end);
+static BYTE find_bitshifted_sync(BYTE **pt, BYTE *gcr_end);
+static int  isImageAligned(BYTE *track_buffer);
 
 
 // Determine if a track is bitshifted (sectors not sync aligned).

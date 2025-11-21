@@ -18,6 +18,8 @@
 #include <unistd.h>	/* usleep() function */
 #include <errno.h>	/* EINVAL */
 #include <time.h>	/* PC specific includes (outb, inb) */
+#include "kernel.h"
+#include "platform.h"
 
 /* DOS stuff */
 #ifdef DJGPP

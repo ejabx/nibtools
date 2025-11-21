@@ -5,7 +5,9 @@
 
 /* DOS stuff */
 #ifdef DJGPP
+#ifdef _WIN32
 #include <dos.h>			/* delay() */
+#endif
 #include <sys/movedata.h>	/* _dosmemgetb() */
 #include "cbm.h"
 #include "kernel.h"

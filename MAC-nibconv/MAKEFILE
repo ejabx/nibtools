@@ -1,0 +1,34 @@
+CC = gcc
+CFLAGS = -O2 -Wall -std=c99
+INCLUDES = -Iinclude -Iinclude/DOS
+
+BIN = nibconv
+OBJ = obj
+TOOL = nibconv
+
+# Source files
+SRCS = nibconv.c bitshifter.c read.c write.c crc.c lz.c kernel.c gcr.c md5.c fileio.c platform.c
+OBJS = $(SRCS:.c=.o)
+OBJS = $(patsubst %.c,$(OBJ)/%.o,$(SRCS))   # put .o files in obj/
+
+# Default target
+all: $(BIN)/$(TOOL)
+
+$(BIN):
+	mkdir -p $(BIN)
+
+$(OBJ):
+	mkdir -p $(OBJ)
+
+# Compile object files
+$(OBJ)/%.o: %.c | $(OBJ)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+# Link
+$(BIN)/$(TOOL): $(OBJS) | $(BIN)
+	$(CC) $(CFLAGS) $(OBJS) -o $(BIN)/$(TOOL)
+
+clean:
+	rm -rf $(BIN) *.o
+
+.PHONY: all clean

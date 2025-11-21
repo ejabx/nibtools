@@ -67,14 +67,16 @@
 
 
 #ifndef DJGPP
+#ifdef _WIN32
 #include <opencbm.h>
+#endif
 #endif
 
 /* global variables */
 extern char bitrate_range[4];
 extern char bitrate_value[4];
 extern char density_branch[4];
-extern char *cbm_adapter;
+extern char *cbm_1adapter;
 extern BYTE density_map;
 extern BYTE skew_map[];
 extern BYTE fillbyte;

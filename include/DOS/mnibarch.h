@@ -1,5 +1,7 @@
+#ifdef _WIN32
 #include <dos.h>
 #include <conio.h>
+#endif
 #include "cbm.h"
 #include "kernel.h"
 #include "mnib_rt.h"

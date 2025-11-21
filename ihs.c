@@ -9,6 +9,7 @@
 #include "mnibarch.h"
 #include "gcr.h"
 #include "nibtools.h"
+#include "platform.h"
 
 int Use_SCPlus_IHS = 0;          // "-j"
 int track_align_report = 0;      // "-x"
