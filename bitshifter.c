@@ -7,7 +7,10 @@
 	NOTE: ALPHA VERSION.
 */
 
-#include "platform.h"
+/* Mac Compatibility */
+#if defined(__APPLE__) && defined(__MACH__)
+#include "mac-stubs.h"
+#endif
 
 static int  isTrackBitshifted(BYTE *track_start, int track_length);
 static int  align_bitshifted_kf_track(BYTE *track_start, int track_length, BYTE **aligned_track_start, int *aligned_track_length);

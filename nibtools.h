@@ -66,10 +66,8 @@
   (byte & 0x01 ? 1 : 0)
 
 
-#ifndef DJGPP
-#ifdef _WIN32
+#if !defined(__DJGPP__) && !defined(__APPLE__) && !defined(__MACH__)
 #include <opencbm.h>
-#endif
 #endif
 
 /* global variables */
@@ -196,4 +194,7 @@ int verify_floppy(CBM_FILE fd);
 #ifdef DJGPP
 #include <unistd.h>
 int find_par_port(CBM_FILE fd);
+#endif
+#if defined(__APPLE__) && defined(__MACH__)
+#include "mac-stubs.h"
 #endif

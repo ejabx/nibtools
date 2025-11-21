@@ -1,7 +1,7 @@
-#ifdef _WIN32
+#ifdef DJGPP
 #include <dos.h>
 #include <conio.h>
-#endif
+#endif // DJGPP
 #include "cbm.h"
 #include "kernel.h"
 #include "mnib_rt.h"

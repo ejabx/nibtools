@@ -1,13 +1,13 @@
 CC = gcc
 CFLAGS = -O2 -Wall -std=c99
-INCLUDES = -Iinclude -Iinclude/DOS
+INCLUDES = -Iinclude -Iinclude/DOS -Iinclude/MAC
 
 BIN = nibconv
 OBJ = obj
 TOOL = nibconv
 
 # Source files
-SRCS = nibconv.c bitshifter.c read.c write.c crc.c lz.c kernel.c gcr.c md5.c fileio.c platform.c
+SRCS = nibconv.c bitshifter.c read.c write.c crc.c lz.c kernel.c gcr.c md5.c fileio.c mac-stubs.c
 OBJS = $(SRCS:.c=.o)
 OBJS = $(patsubst %.c,$(OBJ)/%.o,$(SRCS))   # put .o files in obj/
 

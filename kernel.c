@@ -19,7 +19,11 @@
 #include <errno.h>	/* EINVAL */
 #include <time.h>	/* PC specific includes (outb, inb) */
 #include "kernel.h"
-#include "platform.h"
+
+/* Mac Compatibility */
+#if defined(__APPLE__) && defined(__MACH__)
+#include "mac-stubs.h"
+#endif
 
 /* DOS stuff */
 #ifdef DJGPP

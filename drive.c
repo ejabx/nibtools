@@ -11,7 +11,6 @@
 #include "mnibarch.h"
 #include "gcr.h"
 #include "nibtools.h"
-#include "platform.h"
 
 unsigned char *floppy_code = NULL;
 unsigned int lpt[4];
@@ -138,34 +137,22 @@ upload_code(CBM_FILE fd, BYTE drive)
 	int ret;
 
     static BYTE floppycode1541[] = {
-#ifdef _WIN32
 		#include "nibtools_1541.inc"
-#endif
 		};
     static BYTE floppycode1571[] = {
-#ifdef _WIN32
 		#include "nibtools_1571.inc"
-#endif
 		};
     static BYTE floppycode1541ihs[] = {
-#ifdef _WIN32
 		#include "nibtools_1541_ihs.inc"
-#endif
 		};
     static BYTE floppycode1571ihs[] = {
-#ifdef _WIN32
 		#include "nibtools_1571_ihs.inc"
-#endif
 		};
     static BYTE floppycode1571srq[] = {
-#ifdef _WIN32
 		#include "nibtools_1571_srq.inc"
-#endif
 		};
     static BYTE floppycode1571srqtest[] = {
-#ifdef _WIN32
 		#include "nibtools_1571_srq_test.inc"
-#endif
 		};
 
     switch (drivetype)

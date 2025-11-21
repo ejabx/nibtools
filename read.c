@@ -12,7 +12,6 @@
 #include "mnibarch.h"
 #include "gcr.h"
 #include "nibtools.h"
-#include "platform.h"
 
 static BYTE diskid[3];
 extern int drivetype;
