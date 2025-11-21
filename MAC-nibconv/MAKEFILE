@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -O2 -Wall -std=c99
+CFLAGS = -O2 -Wall -std=c99 -mno-unaligned-access
 INCLUDES = -Iinclude -Iinclude/DOS -Iinclude/MAC
 
 BIN = nibconv
@@ -7,28 +7,43 @@ OBJ = obj
 TOOL = nibconv
 
 # Source files
-SRCS = nibconv.c bitshifter.c read.c write.c crc.c lz.c kernel.c gcr.c md5.c fileio.c mac-stubs.c
-OBJS = $(SRCS:.c=.o)
-OBJS = $(patsubst %.c,$(OBJ)/%.o,$(SRCS))   # put .o files in obj/
+SRCS = \
+    nibconv.c \
+    bitshifter.c \
+    read.c \
+    write.c \
+    crc.c \
+    lz.c \
+    kernel.c \
+    gcr.c \
+    md5.c \
+    fileio.c \
+    ihs.c \
+    prot.c \
+    mac-stubs.c
+
+# Object files go in obj/
+OBJS = $(addprefix $(OBJ)/,$(SRCS:.c=.o))
 
 # Default target
 all: $(BIN)/$(TOOL)
 
+# Ensure directories exist
 $(BIN):
-	mkdir -p $(BIN)
+	@mkdir -p $(BIN)
 
 $(OBJ):
-	mkdir -p $(OBJ)
+	@mkdir -p $(OBJ)
 
-# Compile object files
+# Compile objects
 $(OBJ)/%.o: %.c | $(OBJ)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 # Link
 $(BIN)/$(TOOL): $(OBJS) | $(BIN)
-	$(CC) $(CFLAGS) $(OBJS) -o $(BIN)/$(TOOL)
+	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 clean:
-	rm -rf $(BIN) *.o
+	rm -rf $(OBJ) $(BIN)
 
 .PHONY: all clean

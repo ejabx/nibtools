@@ -24,24 +24,8 @@ extern char * cbm_adapter;  // dummy, for nibconv only
 
 #define NIB_TRACK_LENGTH 0x2000
 
-int static min(int x, int y) { return x < y ? x : y; }
-
+#ifndef min
+#define min(a,b) ((a) < (b) ? (a) : (b))
+#endif
 // Track/head variables
 int start_track, end_track, track_inc;
-
-// Track/head functions
-static inline void head_read(void) { }
-static inline void head_write(void) { }
-
-// CBM SRQ burst functions
-static inline unsigned char cbm_srq_burst_read(int file) { (void)file; return 0; }
-static inline void cbm_srq_burst_write(int file, unsigned char c) { (void)file; (void)c; }
-
-// CBM SRQ burst variants
-static inline int cbm_srq_burst_read_n(int file, unsigned char * buf, unsigned int len) { (void)len; (void)buf; (void)len; return 0; }
-static inline int cbm_srq_burst_write_n(int file, unsigned char * buf, unsigned int len) { (void)len; (void)buf; (void)len; return 0; }
-static inline int cbm_srq_burst_read_track(int track, unsigned char *buf, int len) { (void)track; (void)buf; (void)len; return 0; }
-static inline int cbm_srq_burst_write_track(int track, const unsigned char *buf, int len) { (void)track; (void)buf; (void)len; return 0; }
-
-// Driver close stub
-static inline void cbm_driver_close(int file) { (void)file; }
